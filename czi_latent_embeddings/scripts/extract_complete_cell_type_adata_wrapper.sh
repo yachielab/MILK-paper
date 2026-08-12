@@ -1,0 +1,6 @@
+#!/bin/bash
+
+CELL_TYPES_PATH=/home/brett/work/RepresentativeSubsampling/milk_development/czi_latent_embeddings/metadata/czi.version_20240701.cell_type_list.txt
+N_CELL_TYPES=$( cat $CELL_TYPES_PATH | wc -l )
+qsub -t 1:${N_CELL_TYPES} extract_complete_cell_type_adata.sh
+# qsub -t 1:1 extract_complete_cell_type_adata.sh
